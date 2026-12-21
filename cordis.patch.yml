@@ -1,0 +1,61 @@
+# Single-brain-chat bundle: one Host service owns OneBot and unread state,
+# then one declared Agent preset exposes only the chat tools and web search.
+- insert:
+    - id: one-brain-chat
+      name: '@dynastxu/dsh-one-brain-chat'
+      config:
+        wsUrl: ws://127.0.0.1:3001
+        accessToken: ''
+        reconnectMs: 5000
+        requestTimeoutMs: 30000
+        notifyDebounceMs: 250
+        maxSleepSeconds: 28800
+        allowedGroups: []
+        allowedUsers: []
+        pokeWake: self-only
+        messageWake: all
+        mentionWindowSeconds: 300
+        rateLimitSeconds: 5
+        rateLimitMode: queue
+        actionDelaySeconds: 1
+        actionDelayJitterMs: 500
+        sessionId: ''
+        workspaceId: ''
+    - id: preset-one-brain-chat
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: one-brain-chat
+        name: 单脑聊天模式
+        description: 通过 OneBot 统一处理群聊和单聊；仅保留网页搜索、未读数、读未读、发送消息和睡觉（sleep）工具。
+        order: 20
+        plugins:
+          - id: optional-working-directory-context
+            name: '@deepseek-ai/dsh-working-directory-context'
+            config:
+              required: false
+          - id: tool-registry-native
+            name: '@deepseek-ai/dsh-tool-registry-native'
+            config:
+              allow:
+                - web_search
+                - get_unread_count
+                - send_message
+                - read_unread_events
+                - sleep
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              search: true
+              fetch: false
+          - id: one-brain-preset
+            name: '@dynastxu/dsh-one-brain-chat/preset'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-roleplay
+                name: '@dynastxu/dsh-one-brain-chat/compaction'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'

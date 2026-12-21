@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "单脑聊天模式",
+    "description": "通过 OneBot 将群聊和单聊交给一个持续存在的 Agent 预设。可在设置页配置 WebSocket 地址、Token、超时、睡眠上限以及工作区或 Session 绑定；未读消息会注入上下文或唤醒 Agent，回复只能通过工具发送，网页搜索是唯一的非聊天工具。"
+  }
+}

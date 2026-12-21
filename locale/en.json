@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Single-brain chat",
+    "description": "Connect OneBot chats to one persistent Agent preset. Configure the endpoint, token, timeouts, sleep limit, and Session or workspace binding in Settings. Unread messages wake the Agent, replies go out only through tools, and web search is the sole non-chat tool."
+  }
+}
